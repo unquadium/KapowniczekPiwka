@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Księga Wiedzy Messiru</title>
+  <meta name="description" content="Gra-quiz dla drużyny kampanii w świecie Messiru.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/herb.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+  <main class="strona">
+    <div id="app">
+      <noscript>Ta gra wymaga włączonej obsługi JavaScriptu.</noscript>
+    </div>
+  </main>
+
+  <!-- Silnik gry -->
+  <script src="gra.js"></script>
+
+  <!-- ROZDZIAŁY: każdy nowy rozdział to jeden plik w folderze rozdzialy/ i jedna linijka poniżej -->
+  <script src="rozdzialy/rozdzial-01-methor.js"></script>
+
+  <!-- ZAPOWIEDZI: rozdziały, które pojawią się później (usuń, gdy dodasz prawdziwy rozdział) -->
+  <script>
+    MessirGra.dodajZapowiedz({ numer: "II", tytul: "Rozdział w przygotowaniu", opis: "Otworzy się wraz z rozwojem kampanii." });
+  </script>
+</body>
+</html>
