@@ -1,0 +1,79 @@
+/* Loch pod Methorem — licznik do sesji */
+.wstep-loch { text-align: center; max-width: 560px; margin: 0 auto 1.2em; }
+.srodek-txt { text-align: center; margin-top: 1em; }
+.stopka a { color: var(--bordo); }
+a.przycisk { text-decoration: none; display: inline-block; }
+
+/* Wybór bohatera */
+.bohaterowie { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.bohater {
+  font: inherit; color: inherit; text-align: left; cursor: pointer; padding: 12px 14px;
+  background: rgba(255, 251, 240, .8); border: 1px solid var(--zloto); border-radius: 3px; box-shadow: var(--cien);
+  display: grid; grid-template-columns: 56px 1fr; gap: 4px 12px; align-items: start;
+}
+.bohater:hover, .bohater:focus-visible { border-color: var(--bordo); transform: translateY(-2px); }
+.bohater canvas { width: 56px; height: 56px; image-rendering: pixelated; background: #2b221d; border: 1px solid var(--zloto); grid-row: span 2; }
+.bohater .imie { font-family: var(--naglowek); color: var(--bordo); font-size: 1.1rem; line-height: 1.2; }
+.bohater .imie small { display: block; font: .78rem var(--tekst); color: var(--atrament-jasny); }
+.bohater .cechy { font-size: .82rem; color: var(--atrament-jasny); }
+.bohater .opis { grid-column: 1 / -1; font-size: .86rem; line-height: 1.45; margin: 4px 0 0; }
+.bohater .opis b { color: var(--bordo); font-weight: 400; font-family: var(--naglowek); font-size: .8rem; letter-spacing: .04em; }
+.bohater kbd { font: .75rem var(--naglowek); border: 1px solid var(--zloto); border-radius: 2px; padding: 0 5px; margin-right: 6px; color: var(--bordo); background: var(--pergamin); }
+
+/* HUD */
+.hud { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; font-size: .88rem; margin-bottom: 8px; }
+.hud .kto { font-family: var(--naglowek); color: var(--bordo); font-size: 1.05rem; }
+.hud .pw { display: inline-flex; align-items: center; gap: 6px; }
+.hud .pw-pasek { width: 110px; height: 10px; background: #3a2a22; border: 1px solid var(--zloto); display: inline-block; }
+.hud .pw-pasek span { display: block; height: 100%; background: var(--bordo); }
+.hud b { font-weight: 400; font-family: var(--naglowek); color: var(--bordo); }
+.hud .gotowa { color: var(--zielen); }
+
+/* Plansza */
+.plansza { position: relative; background: #17120f; border: 2px solid var(--bordo-ciemny); outline: 1px solid var(--zloto); outline-offset: 2px; line-height: 0; }
+.plansza canvas { width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+.okno {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(86%, 440px);
+  background: var(--pergamin) url("assets/img/pergamin.jpg") center / cover; color: var(--atrament);
+  border: 1px solid var(--bordo); outline: 1px solid var(--bordo); outline-offset: -5px;
+  padding: 18px 22px 14px; line-height: 1.5; box-shadow: 0 6px 30px rgba(0, 0, 0, .7); text-align: center; font-size: .95rem;
+}
+.okno .etykieta { margin-bottom: .4em; }
+.okno h3 { margin: 0 0 .4em; font-size: 1.15rem; }
+.okno p { margin: .4em 0; }
+.okno .dalej { font-size: .75rem; color: var(--atrament-jasny); font-style: italic; margin-top: .9em; }
+.okno .bonus { color: var(--zielen); font-size: .85rem; }
+
+/* Dziennik */
+.dziennik {
+  height: 168px; overflow-y: auto; margin-top: 10px; padding: 8px 12px; font-size: .84rem; line-height: 1.45;
+  background: rgba(255, 253, 246, .85); border: 1px solid var(--zloto-jasne);
+}
+.dziennik p { margin: 0 0 2px; }
+.dziennik .t { color: var(--zloto); font-family: var(--naglowek); font-size: .72rem; margin-right: 6px; }
+.dziennik .dobry { color: #274a20; }
+.dziennik .zly { color: var(--bordo); }
+.dziennik .wiedza { color: #2f5d7c; }
+.dziennik .info { color: var(--atrament-jasny); font-style: italic; }
+.dziennik .wazne { font-weight: 700; }
+
+.sterowanie { font-size: .8rem; color: var(--atrament-jasny); margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+.sterowanie b { color: var(--bordo); font-weight: 400; font-family: var(--naglowek); }
+.maly-przycisk { font-size: .78rem; padding: .3em .8em; margin-left: auto; }
+
+/* Sterowanie dotykowe */
+.dotyk { display: none; grid-template-columns: repeat(3, 52px) 1fr; grid-template-rows: repeat(3, 46px); gap: 6px; margin-top: 10px; }
+.dotyk button { font: 1rem var(--naglowek); color: var(--bordo); background: rgba(255, 251, 240, .9); border: 1px solid var(--zloto); border-radius: 3px; touch-action: manipulation; }
+.dotyk .g { grid-area: 1 / 2; } .dotyk .l { grid-area: 2 / 1; } .dotyk .d { grid-area: 3 / 2; } .dotyk .p { grid-area: 2 / 3; }
+.dotyk .a1 { grid-area: 1 / 4; } .dotyk .a2 { grid-area: 2 / 4; } .dotyk .a3 { grid-area: 3 / 4; }
+.dotyk .a1, .dotyk .a2, .dotyk .a3 { font-size: .85rem; margin-left: 14px; }
+@media (pointer: coarse) { .dotyk { display: grid; } .dziennik { height: 130px; } }
+
+/* Licznik */
+.licznik-tytul { font-size: 1.5rem; margin: .3em 0 .6em; }
+.licznik { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.licznik div { min-width: 84px; padding: 12px 8px 8px; background: #fffdf6; border: 1px solid var(--zloto); }
+.licznik strong { display: block; font: 2.4rem/1 var(--naglowek); color: var(--bordo); font-weight: 400; font-variant-numeric: tabular-nums; }
+.licznik span { font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--atrament-jasny); }
+.licznik .juz { font: 1.3rem var(--naglowek); color: var(--bordo); border: 0; background: none; }
+.licznik-wynik { font-style: italic; color: var(--atrament-jasny); font-size: .9rem; }

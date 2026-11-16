@@ -58,3 +58,17 @@ Każde zadanie może mieć jeszcze dwa pola. `wyjasnienie` to ciekawostka pokazy
 - Następny etap otwiera się po zdobyciu co najmniej 1 róży w poprzednim.
 - Suma róż decyduje o randze gracza: od „Przybysza z dalekich stron” do „Godnego Pałacu Tutora”.
 - „Losowy sprawdzian” to 10 pytań wylosowanych z etapów, które gracz już rozegrał.
+
+## Licznik do sesji z lochem (`licznik.html`)
+
+Podstrona `licznik.html` pokazuje odliczanie do najbliższej sesji, ale dopiero po przejściu losowego lochu (pliki `loch.js` i `loch.css`). Po wygranej licznik zastępuje grę przy kolejnych wizytach; przycisk „Zejdź do lochu od nowa” uruchamia grę ponownie.
+
+**Zmiana daty lub numeru sesji:** na samej górze `loch.js` jest linijka
+
+```js
+var SESJA = { numer: 4, data: "2026-11-25T18:00:00+01:00" };
+```
+
+Wpisz nową datę (zimą końcówka `+01:00`, latem `+02:00`) i numer sesji. Zmiana numeru sprawia, że każdy gracz musi przejść loch jeszcze raz.
+
+Ciekawostki z ksiąg, malowideł i rozmów są w tablicach `KSIEGI`, `MALOWIDLA` i `POSTACIE` w `loch.js`; bohaterowie w `BOHATEROWIE`.

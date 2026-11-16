@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loch pod Methorem — licznik do sesji</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/herb.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styl.css">
+  <link rel="stylesheet" href="loch.css">
+</head>
+<body>
+  <main class="strona">
+    <header class="tytulowa">
+      <p class="nadtytul">Sesja nr <span id="nr-sesji"></span></p>
+      <h1>Loch pod Methorem</h1>
+      <p class="podtytul">Gdzieś w podziemiach Starego Miasta ukryto Klepsydrę Tutora</p>
+      <div class="ornament" aria-hidden="true">✦ ❧ ✦</div>
+    </header>
+
+    <!-- Wybór bohatera -->
+    <section id="ekran-wybor" hidden>
+      <p class="wstep-loch">Klepsydra odmierza czas do następnej sesji, ale strzeże jej Szczurzy Król. Wybierz bohatera i zejdź do lochu. Każdy loch jest losowany od nowa.</p>
+      <div id="bohaterowie" class="bohaterowie"></div>
+      <p class="maly srodek-txt">Wybierz klawiszami 1–5 albo kliknij kartę.</p>
+    </section>
+
+    <!-- Gra -->
+    <section id="ekran-gra" hidden>
+      <div id="hud" class="hud"></div>
+      <div id="plansza" class="plansza">
+        <canvas id="c" width="704" height="448" aria-label="Plansza lochu"></canvas>
+        <div id="okno" class="okno" hidden></div>
+      </div>
+      <div id="dziennik" class="dziennik" aria-live="polite"></div>
+      <div id="dotyk" class="dotyk">
+        <button data-k="ArrowUp" class="g">▲</button>
+        <button data-k="ArrowLeft" class="l">◀</button>
+        <button data-k="ArrowDown" class="d">▼</button>
+        <button data-k="ArrowRight" class="p">▶</button>
+        <button data-k=" " class="a1">Zdolność</button>
+        <button data-k="q" class="a2">Mikstura</button>
+        <button data-k="." class="a3">Czekaj</button>
+      </div>
+      <p class="sterowanie"><b>Strzałki / WASD</b> ruch i atak · <b>Spacja</b> zdolność bohatera · <b>Q</b> mikstura · <b>.</b> czekaj · <b>M</b> dźwięk
+        <button id="nowy-loch" class="przycisk drugi maly-przycisk">Nowy loch</button></p>
+    </section>
+
+    <!-- Licznik -->
+    <section id="ekran-licznik" hidden>
+      <div class="karta srodek">
+        <p class="nadtytul">Klepsydra Tutora odnaleziona</p>
+        <h2 id="licznik-tytul" class="licznik-tytul"></h2>
+        <div id="licznik" class="licznik"></div>
+        <p id="licznik-data" class="maly"></p>
+        <p id="licznik-wynik" class="licznik-wynik"></p>
+        <div class="akcje kolumna">
+          <button id="reset" class="przycisk drugi">Zejdź do lochu od nowa</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="stopka"><a href="index.html">← Księga Wiedzy Messiru</a></p>
+  </main>
+  <script src="loch.js"></script>
+</body>
+</html>
