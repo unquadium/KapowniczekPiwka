@@ -9,5 +9,5 @@ window.LOCH_USTAWIENIA = {
    * Wklej tu adres swojego Workera, np. "https://loch-wyniki.twoja-nazwa.workers.dev".
    * Instrukcja krok po kroku: plik INSTRUKCJA-TABELA-WYNIKOW.md.
    * Puste "" = tabela wyłączona, gra działa normalnie bez niej. */
-  wyniki: { adres: "" }
+  wyniki: { adres: "https://loch-wyniki.unquadium.workers.dev" }
 };
