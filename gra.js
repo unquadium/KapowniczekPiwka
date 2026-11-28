@@ -143,7 +143,7 @@
       '<div class="przyciski-dol">' +
       '<button class="przycisk drugi" id="notatnik">📜 Notatnik drużyny</button>' +
       '<button class="przycisk drugi" id="sprawdzian">🎲 Losowy sprawdzian</button>' +
-      '<a class="przycisk drugi" href="licznik.html">⏳ Licznik do sesji</a>' +
+      '<a class="przycisk drugi" href="licznik.html">⏳ Loch i licznik do sesji</a>' +
       "</div>" +
       '<p class="stopka">Fakty pochodzą z <em>Encyklopedii Świata — Kontynent Messir</em>. Postęp zapisuje się tylko w tej przeglądarce.</p>';
     pokaz(html);

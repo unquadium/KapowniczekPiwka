@@ -1,11 +1,57 @@
-/* Loch pod Methorem — licznik do sesji */
-.wstep-loch { text-align: center; max-width: 560px; margin: 0 auto 1.2em; }
+/* Loch pod Methorem — wygląd gry i licznika */
+.strona { max-width: 900px; }
+.wstep-loch { text-align: center; max-width: 620px; margin: 0 auto 1.2em; }
 .srodek-txt { text-align: center; margin-top: 1em; }
 .stopka a { color: var(--bordo); }
-a.przycisk { text-decoration: none; display: inline-block; }
+.maly-info { font-size: .8rem; color: var(--atrament-jasny); }
+.zly-txt { color: var(--bordo); font-weight: 700; }
+.maly-przycisk { font-size: .78rem; padding: .3em .8em; }
+.przycisk.szeroki { width: 100%; margin-bottom: 8px; }
+.sekcja-mala { font-size: 1.1rem; margin: 0 0 .6em; padding-bottom: .25em; border-bottom: 1px solid var(--zloto-jasne); }
+
+body.w-grze .tytulowa .podtytul, body.w-grze .tytulowa .ornament { display: none; }
+body.w-grze .tytulowa h1 { font-size: 1.5rem; margin: 0 0 .3em; }
+
+/* Pasek licznika — widoczny tylko w trakcie gry (na stronie startowej jest duży licznik) */
+.licznik-pasek {
+  text-align: center; font-size: .85rem; margin: 0 0 10px; padding: 5px 10px;
+  background: rgba(138, 31, 26, .08); border: 1px solid var(--zloto-jasne); border-radius: 2px; font-variant-numeric: tabular-nums;
+}
+.licznik-pasek b { font-family: var(--naglowek); color: var(--bordo); font-weight: 400; letter-spacing: .03em; }
+
+/* Duży licznik */
+.licznik-karta { margin-bottom: 18px; }
+.licznik { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 10px 0 8px; }
+.licznik div { min-width: 84px; padding: 12px 8px 8px; background: #fffdf6; border: 1px solid var(--zloto); }
+.licznik strong { display: block; font: 2.4rem/1 var(--naglowek); color: var(--bordo); font-weight: 400; font-variant-numeric: tabular-nums; }
+.licznik span { font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--atrament-jasny); }
+.licznik-karta .juz { font: 1.2rem var(--naglowek); color: var(--bordo); padding: 10px; }
+@media (max-width: 520px) { .licznik div { min-width: 64px; } .licznik strong { font-size: 1.8rem; } }
+
+/* Ekran startowy */
+.start-uklad { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.start-uklad .szeroka { grid-column: 1 / -1; }
+@media (max-width: 680px) { .start-uklad { grid-template-columns: 1fr; } }
+.pole { display: block; font-size: .85rem; color: var(--atrament-jasny); margin-top: 10px; }
+.pole input { display: block; width: 100%; margin-top: 3px; font: inherit; font-size: 1rem; padding: .4em .6em; background: #fffdf6; border: 1px solid var(--zloto); border-radius: 2px; color: var(--atrament); }
+.rekordy, .odblokowania { list-style: none; padding: 0; margin: 0; font-size: .9rem; }
+.rekordy li { padding: 2px 0; }
+.odblokowania li { display: flex; gap: 8px; padding: 5px 0; border-bottom: 1px dotted var(--zloto-jasne); line-height: 1.35; }
+.odblokowania li:last-child { border-bottom: 0; }
+.odblokowania .znak { width: 1.4em; flex: none; text-align: center; }
+.odblokowania li.ok b { color: var(--zielen); }
+.odblokowania li:not(.ok) { opacity: .8; }
+.tabela-wynikow { width: 100%; border-collapse: collapse; font-size: .88rem; margin-bottom: 6px; }
+.tabela-wynikow th { font: .75rem var(--naglowek); color: var(--bordo); text-align: left; border-bottom: 1px solid var(--zloto); padding: 3px 4px; }
+.tabela-wynikow td { padding: 3px 4px; border-bottom: 1px dotted var(--zloto-jasne); }
+.tabela-wynikow tr:first-child td { font-weight: 700; }
+.notatka { margin-bottom: 6px; background: rgba(255, 251, 240, .6); border: 1px solid var(--zloto-jasne); }
+.notatka summary { cursor: pointer; padding: .5em .8em; font-family: var(--naglowek); color: var(--bordo); }
+.notatka ul { margin: 0; padding: 0 1em .8em 2em; font-size: .9rem; }
+.notatka li { margin-bottom: .4em; }
 
 /* Wybór bohatera */
-.bohaterowie { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.bohaterowie { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
 .bohater {
   font: inherit; color: inherit; text-align: left; cursor: pointer; padding: 12px 14px;
   background: rgba(255, 251, 240, .8); border: 1px solid var(--zloto); border-radius: 3px; box-shadow: var(--cien);
@@ -15,38 +61,43 @@ a.przycisk { text-decoration: none; display: inline-block; }
 .bohater canvas { width: 56px; height: 56px; image-rendering: pixelated; background: #2b221d; border: 1px solid var(--zloto); grid-row: span 2; }
 .bohater .imie { font-family: var(--naglowek); color: var(--bordo); font-size: 1.1rem; line-height: 1.2; }
 .bohater .imie small { display: block; font: .78rem var(--tekst); color: var(--atrament-jasny); }
-.bohater .cechy { font-size: .82rem; color: var(--atrament-jasny); }
-.bohater .opis { grid-column: 1 / -1; font-size: .86rem; line-height: 1.45; margin: 4px 0 0; }
+.bohater .cechy { font-size: .8rem; color: var(--atrament-jasny); }
+.bohater .opis { grid-column: 1 / -1; font-size: .85rem; line-height: 1.45; margin: 4px 0 0; }
 .bohater .opis b { color: var(--bordo); font-weight: 400; font-family: var(--naglowek); font-size: .8rem; letter-spacing: .04em; }
+.bohater .alt-info { font-size: .8rem; color: var(--atrament-jasny); border-top: 1px dotted var(--zloto-jasne); padding-top: 4px; }
 .bohater kbd { font: .75rem var(--naglowek); border: 1px solid var(--zloto); border-radius: 2px; padding: 0 5px; margin-right: 6px; color: var(--bordo); background: var(--pergamin); }
 
 /* HUD */
-.hud { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; font-size: .88rem; margin-bottom: 8px; }
+.hud { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: .84rem; margin-bottom: 6px; }
 .hud .kto { font-family: var(--naglowek); color: var(--bordo); font-size: 1.05rem; }
-.hud .pw { display: inline-flex; align-items: center; gap: 6px; }
-.hud .pw-pasek { width: 110px; height: 10px; background: #3a2a22; border: 1px solid var(--zloto); display: inline-block; }
-.hud .pw-pasek span { display: block; height: 100%; background: var(--bordo); }
+.hud .kto small { font: .75rem var(--tekst); color: var(--atrament-jasny); }
+.hud .pw, .hud .pd { display: inline-flex; align-items: center; gap: 5px; }
+.pasek-hud { width: 90px; height: 9px; background: #3a2a22; border: 1px solid var(--zloto); display: inline-block; }
+.pasek-hud span { display: block; height: 100%; background: var(--bordo); }
+.pasek-hud.pd-pasek { width: 70px; }
+.pasek-hud.pd-pasek span { background: #c9a045; }
 .hud b { font-weight: 400; font-family: var(--naglowek); color: var(--bordo); }
-.hud .gotowa { color: var(--zielen); }
+.hud .gotowa, .gotowa { color: var(--zielen); }
+.nazwa-pietra { font-size: .85rem; margin-bottom: 6px; color: var(--atrament-jasny); }
+.nazwa-pietra b { font-family: var(--naglowek); color: var(--bordo); font-weight: 400; }
 
 /* Plansza */
 .plansza { position: relative; background: #17120f; border: 2px solid var(--bordo-ciemny); outline: 1px solid var(--zloto); outline-offset: 2px; line-height: 0; }
 .plansza canvas { width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
-.okno {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(86%, 440px);
-  background: var(--pergamin) url("assets/img/pergamin.jpg") center / cover; color: var(--atrament);
-  border: 1px solid var(--bordo); outline: 1px solid var(--bordo); outline-offset: -5px;
-  padding: 18px 22px 14px; line-height: 1.5; box-shadow: 0 6px 30px rgba(0, 0, 0, .7); text-align: center; font-size: .95rem;
+
+/* Talia (zdobyte karty) */
+.talia { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; min-height: 32px; margin-top: 8px; }
+.karta-mini {
+  position: relative; display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center;
+  background: #241c18; border: 2px solid var(--kolor, var(--zloto)); border-radius: 3px; box-shadow: 0 1px 3px rgba(0, 0, 0, .3);
 }
-.okno .etykieta { margin-bottom: .4em; }
-.okno h3 { margin: 0 0 .4em; font-size: 1.15rem; }
-.okno p { margin: .4em 0; }
-.okno .dalej { font-size: .75rem; color: var(--atrament-jasny); font-style: italic; margin-top: .9em; }
-.okno .bonus { color: var(--zielen); font-size: .85rem; }
+.karta-mini canvas { width: 24px; height: 24px; image-rendering: pixelated; }
+.karta-mini b { position: absolute; right: -6px; bottom: -6px; font: .65rem var(--naglowek); background: var(--bordo); color: #fff; border-radius: 6px; padding: 0 3px; line-height: 1.4; }
+.talia-podsumowanie { justify-content: center; margin: 10px 0; }
 
 /* Dziennik */
 .dziennik {
-  height: 168px; overflow-y: auto; margin-top: 10px; padding: 8px 12px; font-size: .84rem; line-height: 1.45;
+  height: 170px; overflow-y: auto; margin-top: 8px; padding: 8px 12px; font-size: .84rem; line-height: 1.45;
   background: rgba(255, 253, 246, .85); border: 1px solid var(--zloto-jasne);
 }
 .dziennik p { margin: 0 0 2px; }
@@ -56,24 +107,82 @@ a.przycisk { text-decoration: none; display: inline-block; }
 .dziennik .wiedza { color: #2f5d7c; }
 .dziennik .info { color: var(--atrament-jasny); font-style: italic; }
 .dziennik .wazne { font-weight: 700; }
+.dziennik .naglowek-pietra { font-family: var(--naglowek); color: var(--bordo); text-align: center; margin: 4px 0; }
 
 .sterowanie { font-size: .8rem; color: var(--atrament-jasny); margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
 .sterowanie b { color: var(--bordo); font-weight: 400; font-family: var(--naglowek); }
-.maly-przycisk { font-size: .78rem; padding: .3em .8em; margin-left: auto; }
+.przyciski-gry { gap: 8px; }
 
 /* Sterowanie dotykowe */
-.dotyk { display: none; grid-template-columns: repeat(3, 52px) 1fr; grid-template-rows: repeat(3, 46px); gap: 6px; margin-top: 10px; }
-.dotyk button { font: 1rem var(--naglowek); color: var(--bordo); background: rgba(255, 251, 240, .9); border: 1px solid var(--zloto); border-radius: 3px; touch-action: manipulation; }
-.dotyk .g { grid-area: 1 / 2; } .dotyk .l { grid-area: 2 / 1; } .dotyk .d { grid-area: 3 / 2; } .dotyk .p { grid-area: 2 / 3; }
-.dotyk .a1 { grid-area: 1 / 4; } .dotyk .a2 { grid-area: 2 / 4; } .dotyk .a3 { grid-area: 3 / 4; }
-.dotyk .a1, .dotyk .a2, .dotyk .a3 { font-size: .85rem; margin-left: 14px; }
-@media (pointer: coarse) { .dotyk { display: grid; } .dziennik { height: 130px; } }
+.dotyk { display: none; grid-template-columns: repeat(3, 52px) 1fr 1fr; grid-template-rows: repeat(3, 48px); gap: 6px; margin-top: 10px; }
+body.dotyk-wl .dotyk { display: grid; }
+.dotyk button { font: 1rem var(--naglowek); color: var(--bordo); background: rgba(255, 251, 240, .92); border: 1px solid var(--zloto); border-radius: 3px; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.dotyk button:active { background: var(--zloto-jasne); }
+.dotyk .g { grid-area: 1 / 2; } .dotyk .l { grid-area: 2 / 1; } .dotyk .c { grid-area: 2 / 2; font-size: .9rem; } .dotyk .p { grid-area: 2 / 3; } .dotyk .d { grid-area: 3 / 2; }
+.dotyk .a1 { grid-area: 1 / 4 / 2 / 6; margin-left: 10px; }
+.dotyk .a2 { grid-area: 2 / 4; margin-left: 10px; } .dotyk .a3 { grid-area: 2 / 5; }
+.dotyk .a4 { grid-area: 3 / 4; margin-left: 10px; } .dotyk .a5 { grid-area: 3 / 5; font-size: .8rem; }
+body.dotyk-wl .dziennik { height: 130px; }
 
-/* Licznik */
-.licznik-tytul { font-size: 1.5rem; margin: .3em 0 .6em; }
-.licznik { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-.licznik div { min-width: 84px; padding: 12px 8px 8px; background: #fffdf6; border: 1px solid var(--zloto); }
-.licznik strong { display: block; font: 2.4rem/1 var(--naglowek); color: var(--bordo); font-weight: 400; font-variant-numeric: tabular-nums; }
-.licznik span { font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--atrament-jasny); }
-.licznik .juz { font: 1.3rem var(--naglowek); color: var(--bordo); border: 0; background: none; }
-.licznik-wynik { font-style: italic; color: var(--atrament-jasny); font-size: .9rem; }
+/* Okna (nakładka) */
+.nakladka {
+  position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: rgba(20, 12, 8, .55);
+}
+.nakladka[hidden] { display: none; }
+.nakladka-tresc {
+  max-height: calc(100vh - 32px); overflow-y: auto; text-align: center; line-height: 1.5; font-size: .95rem;
+  background: var(--pergamin) url("assets/img/pergamin.jpg") center / cover; color: var(--atrament);
+  border: 1px solid var(--bordo); outline: 1px solid var(--bordo); outline-offset: -6px;
+  padding: 20px 24px 16px; box-shadow: 0 8px 40px rgba(0, 0, 0, .6);
+}
+.okno-maly .nakladka-tresc { width: min(100%, 460px); }
+.okno-karty .nakladka-tresc { width: min(100%, 780px); }
+.nakladka-tresc h3 { margin: 0 0 .4em; font-size: 1.2rem; }
+.nakladka-tresc p { margin: .45em 0; }
+.nakladka-tresc .dalej { font-size: .75rem; color: var(--atrament-jasny); font-style: italic; margin-top: .9em; }
+.nakladka-tresc .bonus { color: var(--zielen); font-size: .88rem; }
+.nakladka-tresc .nowa { color: var(--zielen); }
+.okno-przyciski { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+.okno-przyciski.kolumna { flex-direction: column; align-items: stretch; }
+.okno-przyciski .przycisk small { display: block; font: .78rem/1.35 var(--tekst); letter-spacing: 0; margin-top: 3px; opacity: .9; }
+
+/* Karty ulepszeń */
+.karty-rzad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0 6px; }
+@media (max-width: 640px) { .karty-rzad { grid-template-columns: 1fr; } }
+.karta-ul {
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer;
+  font: inherit; color: var(--atrament); padding: 0 12px 14px; min-height: 280px;
+  background: linear-gradient(#fffaf0, #f2e6cc); border: 3px solid var(--kolor); border-radius: 8px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .15), 0 6px 16px rgba(60, 35, 15, .25), inset 0 0 0 2px rgba(255, 255, 255, .6);
+  transition: transform .12s, box-shadow .12s;
+}
+.karta-ul:hover, .karta-ul:focus-visible { transform: translateY(-4px) rotate(-.5deg); box-shadow: 0 3px 0 rgba(0, 0, 0, .15), 0 12px 24px rgba(60, 35, 15, .35), inset 0 0 0 2px rgba(255, 255, 255, .6); outline: none; }
+.karta-ul .k-gora {
+  align-self: stretch; margin: 0 -12px 10px; padding: 4px 6px; background: var(--kolor); color: #fff8ec;
+  font: .72rem var(--naglowek); letter-spacing: .2em; text-transform: uppercase; border-radius: 4px 4px 0 0;
+}
+.karta-ul .k-obraz {
+  display: flex; align-items: center; justify-content: center; width: 84px; height: 84px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #4a3a30, #1e1612 70%); border: 2px solid var(--kolor);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, .7), 0 0 0 4px rgba(176, 138, 69, .25);
+}
+.karta-ul .k-obraz canvas { width: 64px; height: 64px; image-rendering: pixelated; }
+.karta-ul .k-nazwa { font: 1.05rem/1.2 var(--naglowek); color: var(--bordo); margin-top: 10px; }
+.karta-ul .k-typ { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--zloto); margin: 4px 0 6px; }
+.karta-ul .k-opis { font-size: .85rem; line-height: 1.4; }
+.karta-ul .k-ile { font-size: .75rem; color: var(--atrament-jasny); font-style: italic; margin-top: 6px; }
+.karta-ul .k-klawisz {
+  position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font: .85rem var(--naglowek);
+  background: var(--bordo); color: #fff; border: 2px solid #fffaf0; box-shadow: 0 2px 4px rgba(0, 0, 0, .3);
+}
+@media (max-width: 640px) {
+  .karta-ul { min-height: 0; display: grid; grid-template-columns: 70px 1fr; text-align: left; align-items: center; column-gap: 12px; padding-bottom: 12px; }
+  .karta-ul .k-gora { grid-column: 1 / -1; }
+  .karta-ul .k-obraz { grid-row: span 3; width: 64px; height: 64px; }
+  .karta-ul .k-obraz canvas { width: 48px; height: 48px; }
+  .karta-ul .k-nazwa { margin-top: 0; }
+  .karta-ul .k-opis, .karta-ul .k-ile { grid-column: 2; }
+  .karta-ul .k-klawisz { left: auto; right: 8px; bottom: 8px; transform: none; }
+}

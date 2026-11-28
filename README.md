@@ -59,16 +59,30 @@ Każde zadanie może mieć jeszcze dwa pola. `wyjasnienie` to ciekawostka pokazy
 - Suma róż decyduje o randze gracza: od „Przybysza z dalekich stron” do „Godnego Pałacu Tutora”.
 - „Losowy sprawdzian” to 10 pytań wylosowanych z etapów, które gracz już rozegrał.
 
-## Licznik do sesji z lochem (`licznik.html`)
+## Loch pod Methorem i licznik do sesji (`licznik.html`)
 
-Podstrona `licznik.html` pokazuje odliczanie do najbliższej sesji, ale dopiero po przejściu losowego lochu (pliki `loch.js` i `loch.css`). Po wygranej licznik zastępuje grę przy kolejnych wizytach; przycisk „Zejdź do lochu od nowa” uruchamia grę ponownie.
+Na górze strony zawsze widać odliczanie do najbliższej sesji. Pod nim jest gra: roguelike bez końca, w którym każde piętro losuje się od nowa, a co piąte strzeże boss. Bohater zdobywa doświadczenie, awansuje i przy każdym awansie wybiera 1 z 3 kart ulepszeń. Po śmierci poziom i karty przepadają, ale zostają trwałe odblokowania i notatnik przeczytanych ciekawostek.
 
-**Zmiana daty lub numeru sesji:** na samej górze `loch.js` jest linijka
+**Pliki gry:**
 
-```js
-var SESJA = { numer: 4, data: "2026-11-25T18:00:00+01:00" };
+```
+licznik.html                    – strona lochu
+loch-ustawienia.js              – DATA SESJI i adres serwera wyników (to zmieniasz przed sesją)
+loch-dane.js                    – bohaterowie, przeciwnicy, piętra, karty
+loch-ciekawostki.js             – ciekawostki z ksiąg, malowideł i rozmów (ok. 110)
+loch-grafika.js                 – pikselowe obrazki postaci, wrogów i ikon kart
+loch.js                         – silnik gry
+loch.css                        – wygląd
+serwer/worker.js                – serwer wspólnej tabeli wyników (Cloudflare Workers + D1)
+INSTRUKCJA-TABELA-WYNIKOW.md    – jak podłączyć tabelę krok po kroku
 ```
 
-Wpisz nową datę (zimą końcówka `+01:00`, latem `+02:00`) i numer sesji. Zmiana numeru sprawia, że każdy gracz musi przejść loch jeszcze raz.
+**Przed każdą sesją** zmień w `loch-ustawienia.js` numer i datę:
 
-Ciekawostki z ksiąg, malowideł i rozmów są w tablicach `KSIEGI`, `MALOWIDLA` i `POSTACIE` w `loch.js`; bohaterowie w `BOHATEROWIE`.
+```js
+sesja: { numer: 4, data: "2026-11-25T18:00:00+01:00" },
+```
+
+(zimą końcówka `+01:00`, latem `+02:00`).
+
+**Nowe ciekawostki** dopisujesz w `loch-ciekawostki.js`, w temacie piętra, na którym mają się pojawiać. Tytuł każdej musi być unikalny.
